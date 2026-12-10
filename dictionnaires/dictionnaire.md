@@ -10,7 +10,7 @@ _Genere automatiquement a partir des scripts sous `scripts/`. Ne pas editer a la
 - [services](#services) (2 variables)
 - [sociodemographique](#sociodemographique) (64 variables)
 
-## education
+## Épreuves ministérielles
 
 | Variable | Description | Domaine de valeurs | Fichier source | Variable(s) source | Script |
 |---|---|---|---|---|---|
