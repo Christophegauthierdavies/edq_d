@@ -96,3 +96,19 @@ Dans `edq_ofeli`, `REDNAIS_*`, `REDDEC_DECES_AAAAMM` et `COMB_*` sont recalculé
 `ramq_fipa_40255` et `edq_ofeli` gardent la vraie date de naissance. Les autres tables n'ont aucune donnée avant l'arrivée : I-CLSC, BDCU, MED-ÉCHO, IDMS, services RAMQ, territoire CLSC et admissibilité au régime public d'assurance médicaments.
 
 Dans `edq_ofeli` : `EDU_LNAISENF` et `ME_LNAISENF` valent 2 ou 3 quand elles sont remplies ; pas de données RED ni ELDEQ 2 ; `IDMS_QUINTMAT_N` et `IDMS_QUINTSOC_N` vides si l'enfant est arrivé après son premier anniversaire ; EQDEM, OPES et données scolaires seulement si l'enfant était au Québec à la collecte.
+
+## EQDEM
+
+Enquête québécoise sur le développement des enfants à la maternelle (ISQ), éditions 2017 (`d40255_eqdem_2017`, 53 enfants, 263 variables) et 2022 (`d40255_eqdem_2022`, 55 enfants, 754 variables, dont les 500 poids d'autoamorçage `pdsboot_fin1` à `pdsboot_fin500`). Une ligne par enfant : les enfants avec `IND_EQDEM17` ou `IND_EQDEM22` = 1 dans `edq_ofeli`.
+
+Collecte : février à mai 2017 (maternelle 2016-2017) et février à mai 2022 (maternelle 2021-2022).
+
+Types comme `haven::read_sas()` : toutes les variables → `double`, sauf `CO_LANG_COMPL` → `character` (2 caractères). Valeur SAS « .I » (inconnue) → `tagged_na("i")` (`haven::na_tag(x) == "i"`) ; valeur « . » (sans objet) → `NA`. Noms, ordre et libellés selon les listes de variables 2017 et 2022 (`noindiv` en minuscules, sans libellé).
+
+Codes tirés du cahier technique de l'EQDEM 2017 de l'ISQ, appliqués aussi à 2022 (pas de dictionnaire 2022). `QE4I` change de sens : « Autres » en 2017, « Technicienne en éducation spécialisée » en 2022 (« Autres » devient `QE4J`).
+Scores, catégories et vulnérabilité calculés selon le code SAS du cahier, avec les seuils de vulnérabilité de 2012 : environ 10 % d'enfants vulnérables par domaine. Un enfant par domaine a un score inconnu (« .I ») ; aucun enfant n'a les cinq domaines inconnus.
+Commissions scolaires : codes de Données Québec, sans les commissions scolaires crie et Kativik (hors population visée) ; écoles privées sans commission scolaire ni rang IMSE (« . »).
+
+Cohérent avec la cohorte et `edq_ofeli` (sexe, âge à la date du questionnaire, RSS de résidence, lieu de naissance), le RED (langue parlée à la maison → langue maternelle), IDMS (quintiles, quartiles et zone de l'année de l'enquête : `idms2016_40255` pour 2017, `idms2021_40255` pour 2022 ; quintile à 0 ou manquant → « .I ») et `ramq_tert_clsc_40255` (CLSC, RLS et RTS en 2017). Aucun enfant des RSS 17 et 18 (hors population visée).
+
+À confirmer : `EHDAA` (1 = Oui, 2 = Non) et `flag_EHDAA` (0 = Non, 1 = Oui), absents du cahier ; format de `CO_CLSC`, `CO_RLS`, `CO_RTS` et `CO_MRC` ; indice IDMS 2016 pour 2017 (le cahier cite l'édition 2011) ; poids d'autoamorçage simulés par école (multiplicité de Poisson).
